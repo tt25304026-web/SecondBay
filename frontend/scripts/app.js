@@ -161,7 +161,7 @@ function renderCategories() {
     .map(
       ({ name, icon }) => `
         <button
-          class="category-chip"
+          class="category-chip btn"
           type="button"
           data-category="${escapeHTML(name)}"
           aria-pressed="${activeCategory === name}"
@@ -205,10 +205,10 @@ function renderProducts() {
   productGrid.innerHTML = visibleProducts
     .map(
       (product) => `
-        <article class="product-card">
+        <article class="product-card card">
           <div class="product-art ${product.art}">
             <button
-              class="product-open"
+              class="product-open btn"
               type="button"
               data-open-product="${product.id}"
               aria-label="${escapeHTML(product.title)}の詳細を見る"
@@ -216,7 +216,7 @@ function renderProducts() {
               <span class="product-art-emoji" aria-hidden="true">${product.emoji}</span>
             </button>
             <button
-              class="favorite-toggle"
+              class="favorite-toggle btn"
               type="button"
               data-favorite="${product.id}"
               aria-label="${favorites.has(product.id) ? "お気に入りを解除" : "お気に入りに追加"}"
@@ -224,7 +224,7 @@ function renderProducts() {
             >${favorites.has(product.id) ? "♥" : "♡"}</button>
           </div>
           <div class="product-info">
-            <p class="product-category">${escapeHTML(product.category)}</p>
+            <p class="product-category badge rounded-pill">${escapeHTML(product.category)}</p>
             <button class="product-title" type="button" data-open-product="${product.id}">
               ${escapeHTML(product.title)}
             </button>
@@ -259,7 +259,6 @@ function toggleFavorite(productId) {
     showToast("お気に入りに追加しました");
   }
   renderProducts();
-  }
 }
 
 function openProduct(productId) {
@@ -281,12 +280,12 @@ function openProduct(productId) {
       <p class="detail-description">${escapeHTML(product.description)}</p>
       <div class="detail-actions">
         <button
-          class="secondary-button"
+          class="secondary-button btn btn-outline-secondary"
           type="button"
           data-favorite="${product.id}"
           aria-pressed="${favorites.has(product.id)}"
         >${favorites.has(product.id) ? "♥ お気に入り済み" : "♡ お気に入り"}</button>
-        <button class="sell-button" type="button" data-demo-purchase>購入手続きへ</button>
+        <button class="sell-button btn btn-success" type="button" data-demo-purchase>購入手続きへ</button>
       </div>
     </div>
   `;
@@ -349,6 +348,7 @@ document.getElementById("open-listing").addEventListener("click", () => {
 
 document.getElementById("logout").addEventListener("click", () => {
   sessionStorage.removeItem("secondbay-demo-auth");
+  sessionStorage.removeItem("secondbay-demo-email");
   window.location.replace("login.html");
 });
 

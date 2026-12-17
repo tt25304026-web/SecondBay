@@ -8,6 +8,10 @@
       content="SecondBayは、使わなくなったものを次の人へつなぐフリーマーケットです。"
     >
     <title>SecondBay | 次の持ち主へつなぐフリマ</title>
+    <link
+      href="../../node_modules/bootstrap/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
     <link rel="stylesheet" href="../styles/styles.css">
     <script src="../scripts/app.js" defer></script>
   </head>
@@ -25,21 +29,26 @@
             id="search-input"
             name="q"
             type="search"
+            class="form-control"
             placeholder="商品名・キーワードで検索"
             autocomplete="off"
           >
-          <button type="submit">検索</button>
+          <button class="btn" type="submit">検索</button>
         </form>
 
         <nav class="header-actions" aria-label="メインナビゲーション">
-          <button class="nav-button" id="favorites-filter" type="button" aria-pressed="false">
+          <button class="nav-button btn" id="favorites-filter" type="button" aria-pressed="false">
             <span aria-hidden="true">♡</span>
             <span class="nav-label">お気に入り</span>
           </button>
-          <button class="sell-button" id="open-listing" type="button">
+          <button class="sell-button btn btn-success" id="open-listing" type="button">
             <span aria-hidden="true">＋</span> 出品する
           </button>
-          <button class="nav-button logout-button" id="logout" type="button" aria-label="ログアウト">
+          <a class="nav-button profile-link btn" href="profile.html" aria-label="マイページ">
+            <span aria-hidden="true">◉</span>
+            <span class="profile-label">マイページ</span>
+          </a>
+          <button class="nav-button logout-button btn" id="logout" type="button" aria-label="ログアウト">
             <span aria-hidden="true">↪</span><span class="logout-label">ログアウト</span>
           </button>
         </nav>
@@ -55,6 +64,11 @@
             使わなくなったものに、新しい出会いを。<br>
             あなたの「ちょうどいい」が、誰かの宝物になる場所。
           </p>
+          <div class="hero-highlights" aria-label="SecondBayでできること">
+            <span><b>01</b> カテゴリから探す</span>
+            <span><b>02</b> お気に入りに保存</span>
+            <span><b>03</b> 次の人へつなぐ</span>
+          </div>
           <a class="hero-link" href="#products">商品を見てみる <span aria-hidden="true">→</span></a>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -83,10 +97,10 @@
             <h2 class="section-title" id="products-title">おすすめの商品</h2>
           </div>
           <div class="catalog-controls">
-            <span class="result-count" id="result-count" aria-live="polite"></span>
+            <span class="result-count badge rounded-pill bg-light text-success" id="result-count" aria-live="polite"></span>
             <label class="sort-control" for="sort-select">
               <span class="visually-hidden">並び順</span>
-              <select id="sort-select">
+              <select class="form-select form-select-sm" id="sort-select">
                 <option value="newest">新着順</option>
                 <option value="price-low">価格が安い順</option>
                 <option value="price-high">価格が高い順</option>
@@ -99,7 +113,7 @@
           <span class="empty-icon" aria-hidden="true">⌕</span>
           <h3>商品が見つかりませんでした</h3>
           <p>検索条件を変えるか、別のカテゴリーを選んでみてください。</p>
-          <button class="text-button" id="clear-filters" type="button">条件をクリア</button>
+          <button class="text-button btn btn-outline-success btn-sm" id="clear-filters" type="button">条件をクリア</button>
         </div>
       </section>
     </main>
@@ -126,12 +140,12 @@
       <form class="listing-form" id="listing-form">
         <label>
           商品名
-          <input name="title" type="text" maxlength="80" placeholder="例：お気に入りのマグカップ" required>
+          <input class="form-control" name="title" type="text" maxlength="80" placeholder="例：お気に入りのマグカップ" required>
         </label>
         <div class="form-row">
           <label>
             カテゴリー
-            <select name="category" required>
+            <select class="form-select" name="category" required>
               <option value="ファッション">ファッション</option>
               <option value="家電">家電</option>
               <option value="本・書籍">本・書籍</option>
@@ -140,7 +154,7 @@
           </label>
           <label>
             商品の状態
-            <select name="condition" required>
+            <select class="form-select" name="condition" required>
               <option value="新品、未使用">新品、未使用</option>
               <option value="目立った傷や汚れなし">目立った傷や汚れなし</option>
               <option value="やや傷や汚れあり">やや傷や汚れあり</option>
@@ -149,15 +163,15 @@
         </div>
         <label>
           価格（円）
-          <input name="price" type="number" min="1" max="99999999" step="1" placeholder="3000" required>
+          <input class="form-control" name="price" type="number" min="1" max="99999999" step="1" placeholder="3000" required>
         </label>
         <label>
           商品説明
-          <textarea name="description" rows="4" maxlength="500" placeholder="商品の状態やおすすめポイントを書きましょう。" required></textarea>
+          <textarea class="form-control" name="description" rows="4" maxlength="500" placeholder="商品の状態やおすすめポイントを書きましょう。" required></textarea>
         </label>
         <div class="dialog-actions">
-          <button class="secondary-button" type="button" data-close="listing-dialog">キャンセル</button>
-          <button class="sell-button" type="submit">出品内容を登録</button>
+          <button class="secondary-button btn btn-outline-secondary" type="button" data-close="listing-dialog">キャンセル</button>
+          <button class="sell-button btn btn-success" type="submit">出品内容を登録</button>
         </div>
       </form>
     </dialog>

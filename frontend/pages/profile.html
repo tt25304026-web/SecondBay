@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SecondBayのプロフィール、配送先、出品、評価を確認できます。">
+    <title>マイページ | SecondBay</title>
+    <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <script src="../scripts/profile.js" defer></script>
+  </head>
+  <body class="profile-page">
+    <header class="site-header profile-site-header">
+      <div class="profile-header-inner">
+        <a class="brand" href="index.html" aria-label="SecondBay ホーム">
+          <img class="brand-logo" src="../../assets/secondbay-logo.svg" alt="">
+        </a>
+        <span class="profile-header-label">MY ACCOUNT</span>
+        <nav class="profile-header-actions" aria-label="アカウントナビゲーション">
+          <a class="btn btn-outline-success" href="index.html">商品を探す</a>
+          <button class="btn btn-outline-secondary" id="profile-logout" type="button">ログアウト</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="profile-main page-width">
+      <nav class="profile-breadcrumb" aria-label="パンくずリスト">
+        <a href="index.html">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">マイページ</span>
+      </nav>
+
+      <div class="profile-page-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR SECOND BAY</p>
+          <h1>マイページ</h1>
+          <p>プロフィールやお届け先、出品した商品を管理できます。</p>
+        </div>
+        <button class="btn btn-success profile-edit-trigger" id="edit-profile" type="button">
+          プロフィールを編集 <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <p class="profile-status-message" id="profile-status" role="status" aria-live="polite"></p>
+
+      <div class="profile-dashboard">
+        <aside class="profile-sidebar">
+          <section class="profile-summary-card" aria-labelledby="profile-name">
+            <div class="profile-avatar" id="profile-avatar" aria-hidden="true"></div>
+            <h2 id="profile-name">SecondBayユーザー</h2>
+            <p class="profile-email" id="profile-email"></p>
+            <span class="profile-identity-badge" id="identity-status"></span>
+            <div class="profile-stat-list">
+              <div><strong id="listing-count">0</strong><span>出品</span></div>
+              <div><strong id="review-average">—</strong><span>評価</span></div>
+              <div><strong id="review-count">0</strong><span>レビュー</span></div>
+            </div>
+          </section>
+
+          <nav class="profile-section-nav" aria-label="マイページ内メニュー">
+            <a href="#account-section"><span aria-hidden="true">◉</span> アカウント情報</a>
+            <a href="#addresses-section"><span aria-hidden="true">⌖</span> お届け先</a>
+            <a href="#listings-section"><span aria-hidden="true">▧</span> 出品した商品</a>
+            <a href="#reviews-section"><span aria-hidden="true">☆</span> 評価・レビュー</a>
+            <a href="orders.html"><span aria-hidden="true">▤</span> 取引履歴</a>
+            <a href="messages.html"><span aria-hidden="true">✉</span> メッセージ</a>
+            <a id="reports-nav" href="reports.html" hidden><span aria-hidden="true">⚑</span> 通報管理</a>
+          </nav>
+
+          <div class="profile-demo-note">
+            <strong>デモ画面</strong>
+            <p>編集内容はこのブラウザーに保存されます。データベースとの連携は未接続です。</p>
+          </div>
+        </aside>
+
+        <div class="profile-sections">
+          <section class="profile-section-card" id="account-section" aria-labelledby="account-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-kicker">ACCOUNT</p>
+                <h2 id="account-title">アカウント情報</h2>
+              </div>
+              <button class="btn btn-outline-success btn-sm" type="button" data-open-profile-editor>編集</button>
+            </div>
+            <dl class="profile-detail-list">
+              <div><dt>表示名</dt><dd id="account-display-name"></dd></div>
+              <div><dt>メールアドレス</dt><dd id="account-email"></dd></div>
+              <div><dt>アカウント状態</dt><dd><span class="badge rounded-pill bg-success-subtle text-success-emphasis" id="account-status"></span></dd></div>
+              <div><dt>権限</dt><dd id="account-role"></dd></div>
+              <div class="profile-bio-row"><dt>自己紹介</dt><dd id="account-bio"></dd></div>
+            </dl>
+          </section>
+
+          <section class="profile-section-card" id="addresses-section" aria-labelledby="addresses-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-kicker">DELIVERY</p>
+                <h2 id="addresses-title">お届け先</h2>
+              </div>
+              <button class="btn btn-outline-success btn-sm" id="add-address" type="button">＋ 住所を追加</button>
+            </div>
+            <div class="profile-address-list" id="address-list"></div>
+          </section>
+
+          <section class="profile-section-card" id="listings-section" aria-labelledby="listings-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-kicker">YOUR ITEMS</p>
+                <h2 id="listings-title">出品した商品</h2>
+              </div>
+              <a class="profile-text-link" href="index.html">商品一覧へ <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="profile-listing-list" id="listing-list"></div>
+          </section>
+
+          <section class="profile-section-card" id="reviews-section" aria-labelledby="reviews-title">
+            <div class="profile-section-heading">
+              <div>
+                <p class="section-kicker">COMMUNITY</p>
+                <h2 id="reviews-title">評価・レビュー</h2>
+              </div>
+            </div>
+            <div class="profile-review-list" id="review-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-width">
+        <a class="brand footer-brand" href="index.html" aria-label="SecondBay ホーム">
+          <img class="brand-logo" src="../../assets/secondbay-logo.svg" alt="">
+        </a>
+        <p>いいものを、次の持ち主へ。</p>
+        <span class="footer-note">© 2026 SecondBay demo</span>
+      </div>
+    </footer>
+
+    <dialog class="app-dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+      <div class="dialog-heading">
+        <div>
+          <div class="section-kicker">YOUR PROFILE</div>
+          <h2 id="profile-dialog-title">プロフィールを編集</h2>
+        </div>
+        <button class="icon-button dialog-close" type="button" data-close-dialog="profile-dialog" aria-label="閉じる">×</button>
+      </div>
+      <form class="profile-editor-form" id="profile-form">
+        <label for="profile-name-input">表示名</label>
+        <input class="form-control" id="profile-name-input" name="display_name" type="text" maxlength="50" required>
+        <label for="profile-image-input">プロフィール画像URL（任意）</label>
+        <input class="form-control" id="profile-image-input" name="profile_image_url" type="url" maxlength="2048" placeholder="https://example.com/image.jpg">
+        <label for="profile-bio-input">自己紹介</label>
+        <textarea class="form-control" id="profile-bio-input" name="bio" rows="4" maxlength="2000" placeholder="好きなものや、取引についてひとこと"></textarea>
+        <p class="profile-form-note">メールアドレスはこのデモでは変更できません。</p>
+        <div class="dialog-actions">
+          <button class="btn btn-outline-secondary" type="button" data-close-dialog="profile-dialog">キャンセル</button>
+          <button class="btn btn-success" type="submit">変更を保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog profile-dialog" id="address-dialog" aria-labelledby="address-dialog-title">
+      <div class="dialog-heading">
+        <div>
+          <div class="section-kicker">DELIVERY ADDRESS</div>
+          <h2 id="address-dialog-title">お届け先を追加</h2>
+        </div>
+        <button class="icon-button dialog-close" type="button" data-close-dialog="address-dialog" aria-label="閉じる">×</button>
+      </div>
+      <form class="profile-editor-form" id="address-form">
+        <label for="recipient-name">宛名</label>
+        <input class="form-control" id="recipient-name" name="recipient_name" type="text" maxlength="100" required>
+        <label for="address-phone">電話番号（任意）</label>
+        <input class="form-control" id="address-phone" name="phone" type="tel" maxlength="30">
+        <div class="profile-address-form-row">
+          <div>
+            <label for="postal-code">郵便番号</label>
+            <input class="form-control" id="postal-code" name="postal_code" type="text" maxlength="20" required>
+          </div>
+          <div>
+            <label for="prefecture">都道府県</label>
+            <input class="form-control" id="prefecture" name="prefecture" type="text" maxlength="50" required>
+          </div>
+        </div>
+        <label for="city">市区町村</label>
+        <input class="form-control" id="city" name="city" type="text" maxlength="100" required>
+        <label for="address-line1">住所1</label>
+        <input class="form-control" id="address-line1" name="address_line1" type="text" maxlength="255" required>
+        <label for="address-line2">住所2（任意）</label>
+        <input class="form-control" id="address-line2" name="address_line2" type="text" maxlength="255">
+        <label class="profile-default-checkbox">
+          <input name="is_default" type="checkbox">
+          この住所を既定のお届け先にする
+        </label>
+        <div class="dialog-actions">
+          <button class="btn btn-outline-secondary" type="button" data-close-dialog="address-dialog">キャンセル</button>
+          <button class="btn btn-success" type="submit">住所を保存</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
