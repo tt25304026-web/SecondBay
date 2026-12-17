@@ -1,0 +1,9 @@
+{
+  "name": "secondbay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SecondBay marketplace frontend",
+  "dependencies": {
+    "bootstrap": "5.3.3"
+  }
+}
