@@ -40,6 +40,7 @@ SecondBayは、使わなくなったものを次の持ち主へつなぐフリ�
 ## 3. ディレクトリ構成・起動手順
 
 ### ディレクトリ構成
+```
 SecondBay/
 ├─ assets/                 # ロゴなどの静的アセット
 ├─ backend/                # 将来のバックエンド用フォルダー（現在は空）
@@ -63,6 +64,7 @@ SecondBay/
 ├─ uploads/                # 商品画像・プロフィール画像用（現在は空）
 ├─ package.json            # Bootstrap依存関係
 └─ package-lock.json
+```
 
 
 ## 4. 制作者
