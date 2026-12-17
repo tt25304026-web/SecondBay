@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="SecondBayにログインして、次の持ち主へいいものをつなぎましょう。">
     <title>ログイン | SecondBay</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="login.js" defer></script>
+    <link rel="stylesheet" href="../styles/styles.css">
+    <script src="../scripts/login.js" defer></script>
   </head>
   <body class="login-page">
     <header class="login-header">
       <a class="brand" href="login.html" aria-label="SecondBay ログイン">
-        <img class="brand-logo" src="assets/secondbay-logo.svg" alt="">
+        <img class="brand-logo" src="../../assets/secondbay-logo.svg" alt="">
       </a>
       <span class="login-header-note">MEMBERS AREA</span>
     </header>
@@ -24,6 +24,11 @@
           SecondBayで、新しいお気に入りを見つけたり、<br>
           大切にしてきたものを次の人へつなげましょう。
         </p>
+        <ul class="login-highlights" aria-label="SecondBayの楽しみ方">
+          <li>見つける</li>
+          <li>つなぐ</li>
+          <li>また巡る</li>
+        </ul>
         <div class="login-illustration" aria-hidden="true">
           <div class="login-orbit"></div>
           <div class="login-item login-item-one">📚</div>
@@ -37,6 +42,10 @@
       </section>
 
       <section class="login-panel" aria-labelledby="login-title">
+        <div class="login-panel-topline">
+          <span class="login-panel-icon" aria-hidden="true">↗</span>
+          <span>YOUR SECOND LIFE STARTS HERE</span>
+        </div>
         <div class="login-panel-heading">
           <div class="section-kicker">WELCOME BACK</div>
           <h2 id="login-title">ログイン</h2>
