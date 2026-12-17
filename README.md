@@ -27,18 +27,14 @@ SecondBayは、使わなくなったものを次の持ち主へつなぐフリ�
 デモ画面の認証は本番利用向けではありません。パスワード認証や権限管理はサーバー側で実装する必要があります。
 
 ## 2. 開発環境・技術スタック
-
-| 項目 | 内容 |
-|---|---|
-| フロントエンド | HTML5、CSS3、JavaScript |
-| UIライブラリ | Bootstrap 5.3.3 |
-| パッケージ管理 | Node.js LTS、npm |
-| バックエンド | 未実装（今後対応予定） |
-| データベース | MySQL向けの`database/schema.sql`、`database/seed.sql`を用意。アプリからの接続は未実装 |
-| ローカルWebサーバー | Python標準の`http.server` |
-| 公開環境 | 未定 |
-| バージョン管理 | Git、GitHub |
-| AI共創パートナー | GitHub Copilot |
+項目	内容
+言語・フレームワーク	Java 21、サーブレット・JSP（J2EEパターン）
+アプリケーションサーバー	Apache Tomcat 10.1
+DB	MySQL 8.4
+公開環境	AWS（EC2・Amazon Linux 2023）※構成は未定
+開発環境	VS Code
+バージョン管理	Git・GitHub（ブランチ → プルリクエスト → マージ）、SourceTree　、Fork
+AI共創パートナー	（未定：班で使ったものを記入）
 
 Angular CLI 22.3.2は将来の検討用に開発環境へグローバルインストールされていますが、このリポジトリでは使用していません。Angularはフロントエンド用フレームワークであり、バックエンド機能は提供しません。
 
@@ -69,42 +65,9 @@ SecondBay/
 ├─ package.json            # Bootstrap依存関係
 └─ package-lock.json
 
-### 起動手順（Windows PowerShell）
-
-1. Node.js LTSとPythonを用意します。Node.jsをまだインストールしていない場合：
-
-   winget install --id OpenJS.NodeJS.LTS --exact
-
-   インストール後、PowerShellを開き直します。
-
-2. リポジトリを取得し、プロジェクトフォルダーへ移動します。
-   git clone https://github.com/tt25304026-web/SecondBay.git
-   cd SecondBay
-   
-
-3. Bootstrapを含む依存関係を復元します。
-
-   
-   npm ci
-
-4. プロジェクトのルートフォルダーで静的Webサーバーを起動します。
-
-   python -m http.server 8000
-
-5. ブラウザーでログイン画面を開きます。
-
-   
-   http://localhost:8000/frontend/pages/login.html
-   
-
-サーバーを終了するには、起動したPowerShellで`Ctrl+C`を押します。`node_modules/`はGit管理対象外で、`npm ci`で復元します。
-
-### データベース
-
-`database/schema.sql`にはユーザー、カテゴリ、住所、商品、お気に入り、会話、メッセージ、注文、評価、通報などのテーブル定義があります。現状の画面はこのSQLへ接続していません。スキーマの詳細は`database/SecondBay_テーブル定義書.xlsx`を参照してください。
 
 ## 4. 制作者
 
-SecondBay制作チーム：所属・班・メンバー名を記入してください。
+情報処理科2年 2班（トー・アウン・ネー・ウー・フー・エーモッモッ・セイン）
 
 
