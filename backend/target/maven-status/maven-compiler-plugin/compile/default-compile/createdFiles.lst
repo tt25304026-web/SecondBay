@@ -1,5 +1,7 @@
 com\secondbay\auth\AuthFilter.class
 com\secondbay\auth\AuthServlet.class
+com\secondbay\auth\Mailer.class
 com\secondbay\auth\UserRepository.class
+com\secondbay\auth\Mailer$1.class
 com\secondbay\auth\User.class
 com\secondbay\auth\PasswordHasher.class

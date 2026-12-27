@@ -50,7 +50,14 @@
       </div>
 
       <c:if test="${param.registered == '1'}">
-        <p class="login-status text-success">登録が完了しました。ログインしてください。</p>
+        <c:choose>
+          <c:when test="${param.mail == 'failed'}">
+            <p class="login-status text-warning">登録は完了しましたが、確認メールを送信できませんでした。SMTP設定を確認してください。</p>
+          </c:when>
+          <c:otherwise>
+            <p class="login-status text-success">登録が完了しました。登録完了メールをご確認のうえ、ログインしてください。</p>
+          </c:otherwise>
+        </c:choose>
       </c:if>
       <c:if test="${not empty errorMsg}">
         <p class="login-status text-danger"><c:out value="${errorMsg}"/></p>

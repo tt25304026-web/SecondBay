@@ -249,4 +249,13 @@ WHERE NOT EXISTS (
   WHERE reporter_id = @buyer_id AND product_id = @book_id AND reason = 'テスト通報'
 );
 
+
+UPDATE users
+SET password_hash = '$2a$10$CHKSdqLS5OuClisyraz/rOLUyEQ/PL4dj3AStyZ7lO7WFXHgf9Yx6'
+WHERE email IN (
+  'admin@secondbay.test',
+  'buyer@secondbay.test',
+  'seller@secondbay.test'
+);
+
 COMMIT;
