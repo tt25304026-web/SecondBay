@@ -7,13 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>新規登録 | SecondBay</title>
   <link href="${pageContext.request.contextPath}/node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/frontend/styles/styles.css">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/frontend/styles/styles.css?v=20261227-navy-lime">
   <script src="${pageContext.request.contextPath}/frontend/scripts/login.js" defer></script>
 </head>
 <body class="login-page">
   <header class="login-header">
     <a class="brand" href="${pageContext.request.contextPath}/auth/login" aria-label="SecondBay ログイン">
-      <img class="brand-logo" src="${pageContext.request.contextPath}/assets/secondbay-logo.svg" alt="">
+      <img class="brand-logo" src="${pageContext.request.contextPath}/assets/secondbay-logo.svg?v=navy-lime-logo-2" alt="">
     </a>
     <span class="login-header-note">MEMBERS AREA</span>
   </header>
