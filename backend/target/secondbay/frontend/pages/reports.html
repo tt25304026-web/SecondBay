@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SecondBayの通報と対応状況を管理します。">
+    <title>通報管理 | SecondBay</title>
+    <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <script src="../scripts/reports.js" defer></script>
+  </head>
+  <body class="profile-page">
+    <header class="site-header profile-site-header">
+      <div class="profile-header-inner">
+        <a class="brand" href="index.html" aria-label="SecondBay ホーム">
+          <img class="brand-logo" src="../../assets/secondbay-logo.svg" alt="">
+        </a>
+        <span class="profile-header-label">REPORT REVIEW</span>
+        <nav class="profile-header-actions" aria-label="通報管理ナビゲーション">
+          <a class="btn btn-outline-success" href="profile.html">マイページ</a>
+          <a class="btn btn-outline-secondary" href="index.html">商品を探す</a>
+          <button class="btn btn-outline-secondary" id="reports-logout" type="button">ログアウト</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="profile-main page-width">
+      <nav class="profile-breadcrumb" aria-label="パンくずリスト">
+        <a href="index.html">ホーム</a><span aria-hidden="true">/</span>
+        <a href="profile.html">マイページ</a><span aria-hidden="true">/</span>
+        <span aria-current="page">通報管理</span>
+      </nav>
+
+      <div class="profile-page-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> TRUST &amp; SAFETY</p>
+          <h1>通報管理</h1>
+          <p>通報内容を確認し、対応状況と結果を記録します。</p>
+        </div>
+      </div>
+
+      <section class="report-access-denied" id="report-access-denied" hidden>
+        <span aria-hidden="true">⌑</span>
+        <h2>管理者のみ利用できます</h2>
+        <p>通報管理画面を確認するには、デモ管理者アカウントでログインしてください。</p>
+        <a class="btn btn-outline-success" href="profile.html">マイページに戻る</a>
+      </section>
+
+      <section id="report-admin-view" hidden>
+        <div class="report-toolbar">
+          <div class="report-status-summary" id="report-summary"></div>
+          <label class="report-filter-label" for="report-filter">
+            <span>表示</span>
+            <select class="form-select form-select-sm" id="report-filter">
+              <option value="all">すべて</option>
+              <option value="open">未対応</option>
+              <option value="reviewing">確認中</option>
+              <option value="resolved">解決</option>
+              <option value="dismissed">却下</option>
+            </select>
+          </label>
+        </div>
+        <p class="profile-status-message" id="reports-status" role="status" aria-live="polite"></p>
+        <div class="report-list" id="report-list"></div>
+        <p class="profile-demo-disclaimer">デモ画面です。対応結果はこのブラウザーに保存され、実際の通報者やデータベースには反映されません。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-width">
+        <a class="brand footer-brand" href="index.html" aria-label="SecondBay ホーム">
+          <img class="brand-logo" src="../../assets/secondbay-logo.svg" alt="">
+        </a>
+        <p>いいものを、次の持ち主へ。</p>
+        <span class="footer-note">© 2026 SecondBay demo</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,9 +1,4 @@
 (() => {
-  if (sessionStorage.getItem("secondbay-demo-auth") !== "true") {
-    window.location.replace("login.html");
-    return;
-  }
-
   const email = (sessionStorage.getItem("secondbay-demo-email") || "").trim().toLowerCase();
   const userKey = email || "demo-user";
   const profileStorageKey = `secondbay-profile:${userKey}`;
@@ -359,9 +354,8 @@
   });
 
   document.getElementById("profile-logout").addEventListener("click", () => {
-    sessionStorage.removeItem("secondbay-demo-auth");
-    sessionStorage.removeItem("secondbay-demo-email");
-    window.location.replace("login.html");
+    const contextPath = window.location.pathname.split("/frontend/pages/")[0];
+    window.location.replace(`${contextPath}/auth/logout`);
   });
 
   renderProfile();
