@@ -56,7 +56,7 @@
           <p>アカウント情報を入力してください。</p>
         </div>
 
-        <form class="login-form" id="login-form">
+        <form class="login-form" id="login-form" action="../../auth/login" method="post">
           <label for="login-email">メールアドレス</label>
           <input
             id="login-email"
@@ -90,10 +90,9 @@
           <p class="login-status" id="login-status" role="status" aria-live="polite"></p>
         </form>
 
-        <div class="demo-notice">
-          <span class="demo-notice-icon" aria-hidden="true">i</span>
-          <p><strong>画面デモ</strong><br>任意のメールアドレスとパスワードでメイン画面へ進めます。実際の認証処理は未接続です。</p>
-        </div>
+        <p class="login-status">アカウントをお持ちでない方は
+          <a href="register.html">新規登録</a>
+        </p>
       </section>
     </main>
 

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SecondBayの購入・出品取引と注文の状態履歴を確認できます。">
+    <title>取引履歴 | SecondBay</title>
+    <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <script src="../scripts/orders.js" defer></script>
+  </head>
+  <body class="profile-page">
+    <header class="site-header profile-site-header">
+      <div class="profile-header-inner">
+        <a class="brand" href="index.html" aria-label="SecondBay ホーム">
+          <img class="brand-logo" src="../../assets/secondbay-logo.svg" alt="">
+        </a>
+        <span class="profile-header-label">ORDER HISTORY</span>
+        <nav class="profile-header-actions" aria-label="取引ナビゲーション">
+          <a class="btn btn-outline-success" href="profile.html">マイページ</a>
+          <a class="btn btn-outline-secondary" href="index.html">商品を探す</a>
+          <button class="btn btn-outline-secondary" id="orders-logout" type="button">ログアウト</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="profile-main page-width">
+      <nav class="profile-breadcrumb" aria-label="パンくずリスト">
+        <a href="index.html">ホーム</a><span aria-hidden="true">/</span>
+        <a href="profile.html">マイページ</a><span aria-hidden="true">/</span>
+        <span aria-current="page">取引履歴</span>
+      </nav>
+
+      <div class="profile-page-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR TRANSACTIONS</p>
+          <h1>取引履歴</h1>
+          <p>購入・出品した商品の注文状況とステータス履歴を確認できます。</p>
+        </div>
+      </div>
+
+      <div class="orders-toolbar" role="group" aria-label="取引の種類">
+        <button class="btn btn-success" type="button" data-order-mode="purchase" aria-pressed="true">購入した商品</button>
+        <button class="btn btn-outline-success" type="button" data-order-mode="sales" aria-pressed="false">出品した商品</button>
+      </div>
+      <p class="profile-status-message" id="orders-status" role="status" aria-live="polite"></p>
+      <div class="orders-list" id="orders-list"></div>
+      <p class="profile-demo-disclaimer">表示内容はschema.sqlとseed.sqlをもとにしたデモデータです。決済や配送の処理は未接続です。</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-width">
+        <a class="brand footer-brand" href="index.html" aria-label="SecondBay ホーム">
+          <img class="brand-logo" src="../../assets/secondbay-logo.svg" alt="">
+        </a>
+        <p>いいものを、次の持ち主へ。</p>
+        <span class="footer-note">© 2026 SecondBay demo</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,9 +1,4 @@
 (() => {
-  if (sessionStorage.getItem("secondbay-demo-auth") !== "true") {
-    window.location.replace("login.html");
-    return;
-  }
-
   const email = (sessionStorage.getItem("secondbay-demo-email") || "").trim().toLowerCase();
   const accessDenied = document.getElementById("report-access-denied");
   const adminView = document.getElementById("report-admin-view");
@@ -200,9 +195,8 @@
   document.getElementById("reports-logout").addEventListener("click", logout);
 
   function logout() {
-    sessionStorage.removeItem("secondbay-demo-auth");
-    sessionStorage.removeItem("secondbay-demo-email");
-    window.location.replace("login.html");
+    const contextPath = window.location.pathname.split("/frontend/pages/")[0];
+    window.location.replace(`${contextPath}/auth/logout`);
   }
 
   renderReports();
