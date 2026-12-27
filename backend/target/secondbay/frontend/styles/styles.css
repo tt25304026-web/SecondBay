@@ -1,15 +1,17 @@
 :root {
   color-scheme: light;
-  --ink: #20352f;
-  --muted: #78827c;
-  --paper: #fbfaf6;
+  --ink: #1e1d4f;
+  --muted: #6b6a8f;
+  --paper: #f3f3fb;
+  --hero-bg: #ecebf8;
+  --search-btn: #e9e8f6;
   --white: #fff;
-  --line: #e8e8df;
-  --green: #2f6856;
-  --green-dark: #214c3f;
-  --mint: #e8f0e9;
-  --orange: #e5905e;
-  --shadow: 0 16px 40px rgb(34 54 46 / 8%);
+  --line: #e2e1f0;
+  --green: #2b2a6b;
+  --green-dark: #3a3989;
+  --mint: #dff2ae;
+  --orange: #b7e34a;
+  --shadow: 0 16px 40px rgb(30 29 79 / 8%);
   font-family: "DM Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
 }
 
@@ -56,7 +58,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgb(47 104 86 / 35%);
+  outline: 3px solid rgb(43 42 107 / 35%);
   outline-offset: 3px;
 }
 
@@ -69,8 +71,8 @@ textarea:focus-visible {
   position: sticky;
   z-index: 5;
   top: 0;
-  background: rgb(251 250 246 / 94%);
-  border-bottom: 1px solid rgb(232 232 223 / 80%);
+  background: rgb(243 243 251 / 94%);
+  border-bottom: 1px solid rgb(226 225 240 / 80%);
   backdrop-filter: blur(14px);
 }
 
@@ -114,13 +116,13 @@ textarea:focus-visible {
 }
 
 .search-form:focus-within {
-  border-color: #9ab5a6;
-  box-shadow: 0 0 0 3px rgb(47 104 86 / 8%);
+  border-color: #b8b7d4;
+  box-shadow: 0 0 0 3px rgb(43 42 107 / 8%);
 }
 
 .search-icon {
   margin-right: 8px;
-  color: #78827c;
+  color: var(--muted);
   font-size: 25px;
   line-height: 1;
 }
@@ -146,15 +148,15 @@ textarea:focus-visible {
   padding: 0 15px;
   border: 0;
   border-radius: 9px;
-  background: var(--mint);
-  color: var(--green-dark);
+  background: var(--search-btn);
+  color: var(--green);
   cursor: pointer;
   font-size: 13px;
   font-weight: 700;
 }
 
 .search-form button:hover {
-  background: #dce9df;
+  background: var(--hero-bg);
 }
 
 .header-actions {
@@ -225,8 +227,8 @@ textarea:focus-visible {
   padding: 44px 68px;
   overflow: hidden;
   border-radius: 24px;
-  background: linear-gradient(125deg, #e8f0e9 0%, #f2efe4 100%);
-  box-shadow: 0 24px 60px rgb(34 54 46 / 7%);
+  background: linear-gradient(125deg, var(--hero-bg) 0%, var(--paper) 100%);
+  box-shadow: 0 24px 60px rgb(30 29 79 / 7%);
 }
 
 .hero::after {
@@ -236,9 +238,9 @@ textarea:focus-visible {
   right: -110px;
   width: 390px;
   height: 390px;
-  border: 1px solid rgb(47 104 86 / 10%);
+  border: 1px solid rgb(43 42 107 / 10%);
   border-radius: 50%;
-  box-shadow: 0 0 0 28px rgb(47 104 86 / 3%), 0 0 0 58px rgb(47 104 86 / 2%);
+  box-shadow: 0 0 0 28px rgb(43 42 107 / 3%), 0 0 0 58px rgb(43 42 107 / 2%);
   content: "";
   pointer-events: none;
 }
@@ -347,7 +349,7 @@ textarea:focus-visible {
   width: 209px;
   height: 209px;
   border-radius: 50%;
-  background: #f2d5b9;
+  background: var(--mint);
 }
 
 .hero-card {
@@ -1286,8 +1288,8 @@ textarea:focus-visible {
   min-height: 100vh;
   flex-direction: column;
   background:
-    radial-gradient(ellipse at 88% 12%, rgb(231 221 202 / 42%), transparent 27%),
-    radial-gradient(ellipse at 5% 90%, rgb(224 236 225 / 62%), transparent 32%),
+    radial-gradient(ellipse at 88% 12%, rgb(223 242 174 / 42%), transparent 27%),
+    radial-gradient(ellipse at 5% 90%, rgb(236 235 248 / 72%), transparent 32%),
     var(--paper);
 }
 
@@ -1327,9 +1329,9 @@ textarea:focus-visible {
   border: 1px solid rgb(255 255 255 / 14%);
   border-radius: 32px;
   background:
-    radial-gradient(ellipse at 82% 86%, rgb(102 142 111 / 48%), transparent 34%),
-    linear-gradient(145deg, #214c3f 0%, #2f6856 58%, #3b735e 100%);
-  box-shadow: 0 28px 70px rgb(34 54 46 / 17%);
+    radial-gradient(ellipse at 82% 86%, rgb(183 227 74 / 22%), transparent 34%),
+    linear-gradient(145deg, #1e1d4f 0%, #2b2a6b 58%, #3a3989 100%);
+  box-shadow: 0 28px 70px rgb(30 29 79 / 17%);
   color: #fff;
 }
 
@@ -1365,12 +1367,12 @@ textarea:focus-visible {
 }
 
 .login-story .eyebrow {
-  color: #e0eee2;
+  color: #f3f3fb;
 }
 
 .login-story .eyebrow-dot {
-  background: #e9a577;
-  box-shadow: 0 0 0 4px rgb(233 165 119 / 16%);
+  background: var(--orange);
+  box-shadow: 0 0 0 4px rgb(183 227 74 / 16%);
 }
 
 .login-story h1 {
@@ -1647,18 +1649,18 @@ textarea:focus-visible {
   padding: 0 18px;
   border: 0;
   border-radius: 13px;
-  background: linear-gradient(105deg, #2f6856 0%, #285b4a 100%);
+  background: linear-gradient(105deg, #2b2a6b 0%, #3a3989 100%);
   color: var(--white);
   cursor: pointer;
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 10px 20px rgb(47 104 86 / 18%);
+  box-shadow: 0 10px 20px rgb(43 42 107 / 18%);
   transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .login-submit:hover {
   background: var(--green-dark);
-  box-shadow: 0 13px 25px rgb(47 104 86 / 25%);
+  box-shadow: 0 13px 25px rgb(43 42 107 / 25%);
   transform: translateY(-1px);
 }
 
@@ -1717,7 +1719,7 @@ textarea:focus-visible {
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
   padding: 17px 0 20px;
-  border-top: 1px solid #e8e8df;
+  border-top: 1px solid var(--line);
   font-size: 9px;
   letter-spacing: 1px;
 }
