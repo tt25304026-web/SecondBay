@@ -41,6 +41,11 @@
       <artifactId>jbcrypt</artifactId>
       <version>0.4</version>
     </dependency>
+    <dependency>
+      <groupId>com.sun.mail</groupId>
+      <artifactId>jakarta.mail</artifactId>
+      <version>2.0.1</version>
+    </dependency>
   </dependencies>
 
   <build>
@@ -64,6 +69,9 @@
             <resource>
               <directory>${project.basedir}/../node_modules</directory>
               <targetPath>node_modules</targetPath>
+              <includes>
+                <include>bootstrap/dist/css/bootstrap.min.css</include>
+              </includes>
             </resource>
           </webResources>
         </configuration>

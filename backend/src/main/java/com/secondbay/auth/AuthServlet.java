@@ -1,5 +1,6 @@
 package com.secondbay.auth;
 
+import jakarta.mail.MessagingException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -10,10 +11,13 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
 @WebServlet(urlPatterns = {"/auth/login", "/auth/register", "/auth/logout"})
 public class AuthServlet extends HttpServlet {
+    private static final Logger LOG = Logger.getLogger(AuthServlet.class.getName());
     private static final Pattern EMAIL_PATTERN =
         Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
     private static final int MIN_PASSWORD_LENGTH = 8;
@@ -45,6 +49,7 @@ public class AuthServlet extends HttpServlet {
                 default -> response.sendError(HttpServletResponse.SC_NOT_FOUND);
             }
         } catch (SQLException e) {
+            LOG.log(Level.SEVERE, "Database error on " + path, e);
             String jsp = "/auth/register".equals(path)
                 ? "/auth/register.jsp" : "/auth/login.jsp";
             fail(request, response, jsp, "データベースエラーが発生しました。しばらくしてから再試行してください。");
@@ -100,7 +105,18 @@ public class AuthServlet extends HttpServlet {
         user.setPasswordHash(PasswordHasher.hash(password));
         users.insert(user);
 
-        response.sendRedirect(request.getContextPath() + "/auth/login?registered=1");
+        String loginUrl = request.getRequestURL().toString()
+            .replace(request.getRequestURI(), request.getContextPath())
+            + "/auth/login";
+        String result = "registered=1";
+        try {
+            Mailer.sendRegistrationConfirmation(email, displayName, loginUrl);
+        } catch (MessagingException | RuntimeException e) {
+            LOG.log(Level.WARNING, "Registration confirmation email could not be sent.", e);
+            result += "&mail=failed";
+        }
+
+        response.sendRedirect(request.getContextPath() + "/auth/login?" + result);
     }
 
     private void fail(HttpServletRequest request, HttpServletResponse response,

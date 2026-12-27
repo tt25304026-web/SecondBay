@@ -13,3 +13,7 @@ $RECYCLE.BIN/
 
 # Node.js dependencies
 node_modules/
+
+# Maven build output (keep the deployable WAR)
+/backend/target/*
+!/backend/target/secondbay.war
