@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SecondBayで購入者と出品者のメッセージを確認できます。">
+    <title>メッセージ | SecondBay</title>
+    <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <script src="../scripts/messages.js" defer></script>
+  </head>
+  <body class="profile-page">
+    <header class="site-header profile-site-header">
+      <div class="profile-header-inner">
+        <a class="brand" href="index.html" aria-label="SecondBay ホーム">
+          <img class="brand-logo" src="../../assets/secondbay-logo.svg" alt="">
+        </a>
+        <span class="profile-header-label">MESSAGES</span>
+        <nav class="profile-header-actions" aria-label="メッセージナビゲーション">
+          <a class="btn btn-outline-success" href="profile.html">マイページ</a>
+          <a class="btn btn-outline-secondary" href="index.html">商品を探す</a>
+          <button class="btn btn-outline-secondary" id="messages-logout" type="button">ログアウト</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="profile-main page-width">
+      <nav class="profile-breadcrumb" aria-label="パンくずリスト">
+        <a href="index.html">ホーム</a><span aria-hidden="true">/</span>
+        <a href="profile.html">マイページ</a><span aria-hidden="true">/</span>
+        <span aria-current="page">メッセージ</span>
+      </nav>
+
+      <div class="profile-page-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> CONVERSATIONS</p>
+          <h1>メッセージ</h1>
+          <p>商品ごとの会話を確認し、出品者・購入者とやり取りできます。</p>
+        </div>
+      </div>
+
+      <p class="profile-status-message" id="messages-status" role="status" aria-live="polite"></p>
+      <div class="message-layout">
+        <aside class="message-inbox" aria-label="会話一覧">
+          <div class="message-inbox-heading">
+            <h2>会話</h2>
+            <span class="badge rounded-pill bg-success-subtle text-success-emphasis" id="conversation-count">0</span>
+          </div>
+          <div id="conversation-list"></div>
+        </aside>
+        <section class="message-thread" aria-label="メッセージ本文">
+          <div class="message-thread-heading" id="thread-heading"></div>
+          <div class="message-stream" id="message-stream" aria-live="polite"></div>
+          <form class="message-compose" id="message-form">
+            <label class="visually-hidden" for="message-input">メッセージを入力</label>
+            <textarea class="form-control" id="message-input" name="body" rows="2" maxlength="1000" placeholder="メッセージを入力..." required></textarea>
+            <button class="btn btn-success" type="submit">送信 <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="message-demo-note">送信内容はこのブラウザーに保存されるデモです。</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-width">
+        <a class="brand footer-brand" href="index.html" aria-label="SecondBay ホーム">
+          <img class="brand-logo" src="../../assets/secondbay-logo.svg" alt="">
+        </a>
+        <p>いいものを、次の持ち主へ。</p>
+        <span class="footer-note">© 2026 SecondBay demo</span>
+      </div>
+    </footer>
+  </body>
+</html>

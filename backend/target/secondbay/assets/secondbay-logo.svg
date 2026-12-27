@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="52" viewBox="0 0 228 52" fill="none">
+  <rect x="2" y="2" width="48" height="48" rx="16" fill="#2F6856"/>
+  <path
+    d="M15.5 19.5a11 11 0 0 1 17.8-3.2M32.8 16.3l.7 6.3-6.2-1.5"
+    stroke="#F8F7F1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="3"
+  />
+  <path
+    d="M34.5 32.5a11 11 0 0 1-17.8 3.2M17.2 35.7l-.7-6.3 6.2 1.5"
+    stroke="#F8F7F1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="3"
+  />
+  <path
+    d="M12.5 27.5c3.1-2.6 6.2-2.6 9.3 0s6.2 2.6 9.3 0 6.2-2.6 9.3 0"
+    stroke="#E9A16C"
+    stroke-linecap="round"
+    stroke-width="2.5"
+  />
+  <text
+    x="62"
+    y="35"
+    fill="#20352F"
+    font-family="DM Sans, Noto Sans, sans-serif"
+    font-size="27"
+    font-weight="700"
+    letter-spacing="-1.2"
+  >Second</text>
+  <text
+    x="151"
+    y="35"
+    fill="#2F6856"
+    font-family="DM Sans, Noto Sans, sans-serif"
+    font-size="27"
+    font-weight="700"
+    letter-spacing="-1.2"
+  >Bay</text>
+</svg>
